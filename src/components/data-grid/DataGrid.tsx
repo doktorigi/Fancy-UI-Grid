@@ -1,4 +1,6 @@
 "use client";
+import { Dashboard, matches, type Slice } from './Dashboard';
+import { LayoutDashboard } from 'lucide-react';
 import * as React from 'react';
 import type {
   AggregateFunction,
@@ -134,6 +136,8 @@ export function DataGrid<TData extends HierarchicalData<TData>>({
   density = 'normal',
   enableDensitySelector = true,
   onDensityChange,
+  enableDashboard = true,
+  defaultDashboardOpen = false,
   enableSavedViews = true,
   savedViews = [],
   onSavedViewsChange,
@@ -1247,7 +1251,7 @@ export function DataGrid<TData extends HierarchicalData<TData>>({
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const stableGlobalFilterFields = React.useMemo(() => globalFilterFields, [globalFilterFieldsKey]);
 
-  const filteredData = React.useMemo(() => {
+  const gridFiltered = React.useMemo(() => {
     if (serverSide) return baseDataForProcessing;
     return filterRows({
       rows: baseDataForProcessing,
@@ -1258,6 +1262,22 @@ export function DataGrid<TData extends HierarchicalData<TData>>({
       columnFilters: state.columnFilters,
     });
   }, [serverSide, baseDataForProcessing, state.globalFilter, state.columnFilters, processedColumnDefs, state.visibleColumns, stableGlobalFilterFields]);
+
+  const canDashboard = enableDashboard && !serverSide && !dataSource && !isTreeData;
+  const [dashboardOpen, setDashboardOpen] = React.useState(defaultDashboardOpen);
+  // Read browser-local layouts only after hydration.
+  const [dashboardReady, setDashboardReady] = React.useState(false);
+  React.useEffect(() => setDashboardReady(true), []);
+  const [slice, setSlice] = React.useState<Slice>({});
+  const dashboardVisible = dashboardReady && canDashboard && dashboardOpen;
+  const changeSlice = (next: Slice) => {
+    setSlice(next);
+    setState(prev => ({ ...prev, currentPage: 1, focusedCell: null }));
+  };
+  const filteredData = React.useMemo(() =>
+    dashboardVisible && Object.keys(slice).length
+      ? gridFiltered.filter(row => matches(row.originalRow, slice))
+      : gridFiltered, [dashboardVisible, gridFiltered, slice]);
 
   const activeSortConfigs = React.useMemo(
     () =>
@@ -2434,6 +2454,11 @@ export function DataGrid<TData extends HierarchicalData<TData>>({
               onRemoveFormulaColumn={handleRemoveFormulaColumn}
             />
           )}
+          {canDashboard && <Button type="button" size="sm" variant={dashboardOpen ? "secondary" : "outline"}
+            aria-expanded={dashboardOpen} onClick={() => {
+              if (dashboardOpen) changeSlice({});
+              setDashboardOpen(!dashboardOpen);
+            }}><LayoutDashboard className="mr-2 h-4 w-4" />Dashboard</Button>}
           {enableSavedViews && (
             <DataGridViewsMenu
               views={allSavedViews}
@@ -2482,6 +2507,9 @@ export function DataGrid<TData extends HierarchicalData<TData>>({
           </DropdownMenu>
         </div>
       </div>
+      {dashboardVisible && <Dashboard key={storageKey} storageKey={storageKey}
+        columns={processedColumnDefs} source={gridFiltered} rows={filteredData}
+        slice={slice} change={changeSlice} />}
       {findOpen && enableFind && (
         <DataGridFindBar
           query={findQuery}

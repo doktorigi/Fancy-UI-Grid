@@ -128,13 +128,14 @@ export default function ShowcasePage() {
       <div className="mx-auto max-w-[1400px] px-6 py-10">
         <header className="mb-8 flex flex-wrap items-start justify-between gap-4">
           <div>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-teal-700 dark:text-teal-300">New in v1.2.0 ? Dashboard Builder</p>
             <h1 className="text-4xl font-bold tracking-tight text-foreground">Fancy UI Grid</h1>
             <p className="mt-2 max-w-2xl text-muted-foreground">
-              A feature-rich React data grid — interactive pivot tables, multi-column sorting, inline floating filters,
-              Excel-style editing, in-cell sparklines, and range charts. Built with Next.js, ShadCN UI, and Tailwind. MIT licensed.
+              Click <strong>Bound</strong> in the status chart to see the premium total and policies update together.
+              Then add a chart by program, drag it into place, and save your layout.
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button asChild variant="outline" size="sm">
               <a href="https://github.com/doktorigi/Fancy-UI-Grid" target="_blank" rel="noreferrer">
                 <Github className="mr-2 h-4 w-4" />
@@ -151,17 +152,6 @@ export default function ShowcasePage() {
           </div>
         </header>
 
-        <section aria-label="Things to try" className="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {TRY_IT.map(item => (
-            <Card key={item.title} className="bg-card">
-              <CardContent className="p-4">
-                <h2 className="mb-1 text-sm font-semibold text-foreground">{item.title}</h2>
-                <p className="text-xs leading-relaxed text-muted-foreground">{item.body}</p>
-              </CardContent>
-            </Card>
-          ))}
-        </section>
-
         <label className="mb-3 flex items-center gap-2 text-sm text-muted-foreground cursor-pointer">
           <input
             type="checkbox"
@@ -173,6 +163,7 @@ export default function ShowcasePage() {
         </label>
 
         <DataGrid<ShowcasePolicy>
+          defaultDashboardOpen
           data={gridData}
           columnDefs={columnDefs}
           defaultPageSize={25}
@@ -208,6 +199,17 @@ export default function ShowcasePage() {
             </div>
           )}
         />
+
+        <section aria-label="Things to try" className="my-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {TRY_IT.map(item => (
+            <Card key={item.title} className="bg-card">
+              <CardContent className="p-4">
+                <h2 className="mb-1 text-sm font-semibold text-foreground">{item.title}</h2>
+                <p className="text-xs leading-relaxed text-muted-foreground">{item.body}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </section>
 
         <footer className="mt-8 text-center text-xs text-muted-foreground">
           <a className="underline-offset-4 hover:underline" href="https://github.com/doktorigi/Fancy-UI-Grid" target="_blank" rel="noreferrer">

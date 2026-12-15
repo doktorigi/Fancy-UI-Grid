@@ -342,6 +342,8 @@ export interface DataGridProps<TData extends HierarchicalData<TData>> {
   density?: GridDensity; // Initial row density ('compact' | 'normal' | 'comfortable'). Default 'normal'.
   enableDensitySelector?: boolean; // Show row density switcher in toolbar. Default true.
   onDensityChange?: (density: GridDensity) => void;
+  enableDashboard?: boolean;
+  defaultDashboardOpen?: boolean;
   enableSavedViews?: boolean; // Show Saved Views preset manager in toolbar. Default true.
   savedViews?: GridViewPreset<TData>[]; // Built-in or initial named view presets
   onSavedViewsChange?: (views: GridViewPreset<TData>[]) => void;

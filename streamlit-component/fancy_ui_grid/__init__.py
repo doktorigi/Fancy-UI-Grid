@@ -30,6 +30,7 @@ def fancy_ui_grid(
     pivot_values=None,
     density="normal",
     enable_density_selector=True,
+    enable_dashboard=True,
     enable_saved_views=True,
     saved_views=None,
     enable_formula_columns=True,
@@ -70,6 +71,7 @@ def fancy_ui_grid(
         pivot_values: List of ``{"field": ..., "aggregate": ...}`` dicts for pivot metrics.
         density: Initial row density (``'compact'``, ``'normal'``, or ``'comfortable'``).
         enable_density_selector: Show the row density switcher in the toolbar.
+        enable_dashboard: Show the dashboard builder for flat client-side data.
         enable_saved_views: Show the Saved Views preset manager in the toolbar.
         saved_views: Optional list of preset view dicts (``{"id", "name", "state"}``).
         enable_formula_columns: Show the ``Formulas`` calculated column builder in the toolbar.
@@ -126,6 +128,7 @@ def fancy_ui_grid(
         pivot_values=pivot_values,
         density=density,
         enable_density_selector=enable_density_selector,
+        enable_dashboard=enable_dashboard,
         enable_saved_views=enable_saved_views,
         saved_views=saved_views or [],
         enable_formula_columns=enable_formula_columns,

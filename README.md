@@ -7,7 +7,9 @@ A feature-rich, open-source React data grid built with Next.js, ShadCN UI compon
 
 **▶ Live demo: [doktorigi.github.io/Fancy-UI-Grid](https://doktorigi.github.io/Fancy-UI-Grid/)** — every feature below, interactive. (The [bulk-repricing app demo](https://doktorigi.github.io/Fancy-UI-Grid/repricing/) shows the grid inside a realistic workflow.)
 
-**New in v1.1.0:** [Try batch editing and lazy server data](https://doktorigi.github.io/Fancy-UI-Grid/workflows/). The hosted demo uses a 25,000-row browser preview; [run the SQLite example](docs/advanced-workflows.md#sqlite-example-with-one-million-rows) for one million database records. See the [release notes](docs/releases/v1.1.0.md).
+**New in v1.2.0** ? [Explore the Dashboard Builder](https://doktorigi.github.io/Fancy-UI-Grid/). Click a status bar to filter policies and recalculate premiums, then build and save your own layout. [Release notes](docs/releases/v1.2.0.md)
+
+**v1.1.0** ? [Try batch editing and lazy server data](https://doktorigi.github.io/Fancy-UI-Grid/workflows/). The hosted demo uses a 25,000-row browser preview; [run the SQLite example](docs/advanced-workflows.md#sqlite-example-with-one-million-rows) for one million database records. See the [release notes](docs/releases/v1.1.0.md).
 
 **Want to contribute?** Explore the [contributor roadmap](ROADMAP.md): 18 future features across easy, medium, and big projects, with starting files and clear completion criteria.
 
@@ -57,6 +59,15 @@ A feature-rich, open-source React data grid built with Next.js, ShadCN UI compon
 * **In-Cell Sparklines** — declare `sparkline: { type: 'line' | 'area' | 'bar' | 'winloss' }` on a column whose value is a `number[]` (or supply a `values` accessor) and the cell renders an inline SVG mini chart: 2px line with the latest point accented, zero-baseline bars, or sign-only win/loss blocks. Hovering shows a per-point tooltip (optional `labels` such as months, and a `format` callback). Colors default to the theme primary, with a CVD-validated blue/red pair for positives/negatives (`--sparkline-positive` / `--sparkline-negative`, separate light and dark values). Pure geometry lives in `src/lib/sparkline.ts`.
 * **Comprehensive Keyboard Navigation** — arrow keys, Space to select/toggle, Enter/F2 to edit, Escape to cancel, Ctrl/Cmd+C to copy.
 * **Theming** — Light, Dark, and System themes.
+
+## Dashboard builder
+
+Set `defaultDashboardOpen` in React to start expanded, as in the live demo. Open **Dashboard** in the grid toolbar. Pick KPI, Bars, or Trend, choose an aggregation and fields, then select **+ Add widget**. Drag the grip or use the arrows to reorder cards. The resize button switches between one and two columns on larger screens.
+
+- Click a bar or trend point to select a category. Click again to clear it. Charts grouped by that field keep the other choices visible. Selecting a different field replaces the current category.
+- Dates use ISO calendar days (YYYY-MM-DD) or JavaScript Date values in UTC. Set both bounds to compare KPIs with the immediately preceding period of equal length. Grid filters apply to both periods.
+- **Save layout** stores one layout per grid storage key in this browser. Closing the dashboard clears its filters and discards unsaved layout changes. **Print / PDF** uses the browser print dialog.
+- The builder uses all matching client-side rows before pagination and pivoting. It is unavailable for tree data and server-backed grids. Disable it with `enableDashboard={false}` in React or `enable_dashboard=False` in Streamlit. Give each grid a distinct `storageKey` or `storage_key`.
 
 ## Getting Started (run the demo)
 

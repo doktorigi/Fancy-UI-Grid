@@ -142,6 +142,7 @@ function FancyGrid({ args, theme }: ComponentProps) {
         pivotValues={args.pivot_values}
         density={args.density ?? 'normal'}
         enableDensitySelector={args.enable_density_selector ?? true}
+        enableDashboard={args.enable_dashboard ?? true}
         enableSavedViews={args.enable_saved_views ?? true}
         savedViews={args.saved_views ?? []}
         enableFormulaColumns={args.enable_formula_columns ?? true}
