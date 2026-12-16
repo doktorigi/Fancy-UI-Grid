@@ -7,6 +7,8 @@ A feature-rich, open-source React data grid built with Next.js, ShadCN UI compon
 
 **▶ Live demo: [doktorigi.github.io/Fancy-UI-Grid](https://doktorigi.github.io/Fancy-UI-Grid/)** — every feature below, interactive. (The [bulk-repricing app demo](https://doktorigi.github.io/Fancy-UI-Grid/repricing/) shows the grid inside a realistic workflow.)
 
+[Explore Atlas marine cargo](https://doktorigi.github.io/Fancy-UI-Grid/atlas/) on a Three.js globe. Close a port, reroute vessels, and inspect individual policies on a 3D container ship.
+
 [Open the 3D flood lab](https://doktorigi.github.io/Fancy-UI-Grid/harbor/) to rotate a coastal city, deploy floodgates and compare modeled losses across 192 policies.
 
 [Explore Northeast storm impact](https://doktorigi.github.io/Fancy-UI-Grid/storm/) — Play through 24 hours of simulated weather and see how exposure, expected claims, and filed claims change across 600 synthetic policies.
