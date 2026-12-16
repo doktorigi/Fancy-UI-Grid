@@ -7,6 +7,8 @@ A feature-rich, open-source React data grid built with Next.js, ShadCN UI compon
 
 **▶ Live demo: [doktorigi.github.io/Fancy-UI-Grid](https://doktorigi.github.io/Fancy-UI-Grid/)** — every feature below, interactive. (The [bulk-repricing app demo](https://doktorigi.github.io/Fancy-UI-Grid/repricing/) shows the grid inside a realistic workflow.)
 
+[Explore Northeast storm impact](https://doktorigi.github.io/Fancy-UI-Grid/storm/) — Play through 24 hours of simulated weather and see how exposure, expected claims, and filed claims change across 600 synthetic policies.
+
 **New in v1.2.0** ? [Explore the Dashboard Builder](https://doktorigi.github.io/Fancy-UI-Grid/). Click a status bar to filter policies and recalculate premiums, then build and save your own layout. [Release notes](docs/releases/v1.2.0.md)
 
 **v1.1.0** ? [Try batch editing and lazy server data](https://doktorigi.github.io/Fancy-UI-Grid/workflows/). The hosted demo uses a 25,000-row browser preview; [run the SQLite example](docs/advanced-workflows.md#sqlite-example-with-one-million-rows) for one million database records. See the [release notes](docs/releases/v1.1.0.md).
