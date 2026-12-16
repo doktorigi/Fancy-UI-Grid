@@ -261,7 +261,7 @@ export default function CargoShip({ vessel }: { vessel: Vessel }) {
           {[
             ["Cargo", p.cargo],
             ["Insured value", usd(p.insured)],
-            ["Expected delay", p.delay + " days"],
+            ["Expected delay", p.delay === 1 ? "1 day" : p.delay + " days"],
             ["Estimated cost", usd(p.cost)],
           ].map(([name, value]) => (
             <div className="flex justify-between" key={name}>

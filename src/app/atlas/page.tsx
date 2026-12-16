@@ -377,7 +377,9 @@ export default function Atlas() {
             [
               "Waiting for port",
               impacted.length - diversions.length,
-              diversions.length + " vessels diverted",
+              diversions.length === 1
+                ? "1 vessel diverted"
+                : diversions.length + " vessels diverted",
               "text-orange-300",
             ],
             [
@@ -554,7 +556,13 @@ export default function Atlas() {
               <span>
                 {current.origin} → {current.destination}
               </span>
-              <span>{current.delay} days late</span>
+              <span>
+                {current.delay === 0
+                  ? "On time"
+                  : current.delay === 1
+                    ? "1 day late"
+                    : current.delay + " days late"}
+              </span>
               <span>
                 {usd(current.rows.reduce((s, p) => s + p.cost, 0))} estimated
                 cost
