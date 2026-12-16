@@ -148,6 +148,7 @@ export default function ShowcasePage() {
               <a href="repricing/">App demo →</a>
             </Button>
             <ThemeToggle />
+            <Button asChild size="sm"><a href="harbor/">3D Flood lab</a></Button>
             <Button asChild variant="outline" size="sm"><a href="storm/">Storm impact</a></Button>
             <Button asChild variant="outline" size="sm"><a href="workflows/">Editing &amp; server data</a></Button>
           </div>
